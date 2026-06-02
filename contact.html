@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - AS2I Électrique Francheville</title>
-    <meta name="description" content="Contactez AS2I Électrique - Entreprise d'électricité à Francheville. Tel: 06 24 32 97 11">
+    <title>Contact - AS2I Francheville</title>
+    <meta name="description" content="Contactez AS2I - Entreprise d'électricité à Francheville. Tel: 06 24 32 97 11">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -12,7 +12,7 @@
     <!-- Navbar -->
     <nav class="navbar">
         <a href="index.html" class="navbar-logo">
-            <div class="navbar-logo-text">AS2I <span>Électrique</span></div>
+            <div class="navbar-logo-text"><img src="images/logo.png" alt="AS2I logo" class="navbar-logo-img"></div>
         </a>
         
         <div class="navbar-links" id="navbarLinks">
@@ -51,53 +51,22 @@
 
     <!-- Contact Container -->
     <div class="contact-container">
-        <!-- Form -->
-        <div class="contact-form-wrapper">
-            <h2>Formulaire de contact</h2>
-            <form id="contactForm">
-                <div class="form-group">
-                    <label for="nom">Nom *</label>
-                    <input type="text" id="nom" name="nom" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="prenom">Prénom *</label>
-                    <input type="text" id="prenom" name="prenom" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="telephone">Téléphone</label>
-                    <input type="tel" id="telephone" name="telephone">
-                </div>
-                
-                <div class="form-group">
-                    <label for="objet">Objet *</label>
-                    <select id="objet" name="objet" required>
-                        <option value="">Sélectionnez un objet</option>
-                        <option value="devis">Demande de devis</option>
-                        <option value="renovation">Rénovation électrique</option>
-                        <option value="depannage">Dépannage</option>
-                        <option value="domotique">Domotique / Maison connectée</option>
-                        <option value="borne">Borne de recharge VE</option>
-                        <option value="autre">Autre</option>
-                    </select>
-                </div>
-                
-                <div class="form-group">
-                    <label for="message">Message *</label>
-                    <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre demande..." required></textarea>
-                </div>
-                
-                <button type="submit" class="btn btn-primary">Envoyer</button>
-            </form>
+        <div class="contact-content">
+            <div class="contact-card">
+                <h2>Contact</h2>
+                <p>Pour un devis, un projet ou toute question, n'hésitez pas à me contacter par email ou par téléphone ;)</p>
+                <p>Je suis disponible pour échanger sur vos besoins et vous proposer une solution adaptée rapidement.</p>
+            </div>
+            <div class="contact-card">
+                <h3>Pourquoi me contacter ?</h3>
+                <ul class="contact-highlights">
+                    <li>Devis personnalisé adapté à votre logement ou votre entreprise.</li>
+                    <li>Conseils pratiques pour optimiser votre installation électrique.</li>
+                    <li>Intervention rapide et service local sur Francheville et environs.</li>
+                </ul>
+            </div>
         </div>
 
-        <!-- Info -->
         <div class="contact-info">
             <div class="contact-info-block">
                 <h3><i class="fas fa-map-marker-alt"></i> Adresse</h3>
@@ -119,7 +88,6 @@
                 <p>Lundi – Vendredi<br>8h00 – 18h00</p>
             </div>
 
-            <!-- Map -->
             <div class="map-container">
                 <iframe 
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2781.9275847247695!2d4.795976315903884!3d45.76440757910568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47f4e217a3a1a3a1%3A0x1234567890abcdef!2sFrancheville%2C%2069340!5e0!3m2!1sfr!2sfr!4v1234567890" 
@@ -135,7 +103,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h4>AS2I Électrique</h4>
+                <h4>AS2I</h4>
                 <p>Entreprise d'électricité générale et domotique à Francheville.</p>
             </div>
             <div class="footer-section">
@@ -152,38 +120,12 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 AS2I Électrique. Tous droits réservés.</p>
+            <p>&copy; 2024 AS2I. Tous droits réservés.</p>
         </div>
     </footer>
-
     <script src="js/main.js"></script>
-
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            var nom = document.getElementById('nom').value;
-            var prenom = document.getElementById('prenom').value;
-            var email = document.getElementById('email').value;
-            var telephone = document.getElementById('telephone').value;
-            var objet = document.getElementById('objet').value;
-            var message = document.getElementById('message').value;
-            
-            // Build mailto link
-            var subject = encodeURIComponent('Contact AS2I - ' + objet);
-            var body = encodeURIComponent(
-                'Nom: ' + nom + '\n' +
-                'Prénom: ' + prenom + '\n' +
-                'Email: ' + email + '\n' +
-                'Téléphone: ' + telephone + '\n' +
-                'Objet: ' + objet + '\n\n' +
-                'Message:\n' + message
-            );
-            
-            // Open email client
-            window.location.href = 'mailto:as2i-sarl@outlook.com?subject=' + subject + '&body=' + body;
-        });
-    </script>
 </body>
 </html>
+
+
+

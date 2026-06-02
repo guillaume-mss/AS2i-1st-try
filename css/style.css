@@ -1,9 +1,6 @@
 /* =====================================
-   AS2I ÉLECTRIQUE - Global Styles
+   AS2I - Global Styles
    ===================================== */
-
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 /* CSS Variables */
 :root {
@@ -14,7 +11,8 @@
   --color-text-muted: #aaaaaa;
   --color-accent: #39FF14;
   --color-accent-dark: #2dd410;
-  --font-family: 'Inter', sans-serif;
+  --font-family: 'Helvetica', Arial, sans-serif;
+  --title-font-family: var(--font-family);
   --nav-height: 70px;
   --transition: 0.3s ease;
 }
@@ -36,6 +34,10 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--title-font-family);
 }
 
 a {
@@ -84,7 +86,17 @@ img {
   width: auto;
 }
 
+.navbar-logo-img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 10px;
+  height: 40px;
+  width: auto;
+}
+
 .navbar-logo-text {
+  display: inline-flex;
+  align-items: center;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--color-text);
@@ -215,10 +227,11 @@ img {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(rgba(17, 17, 17, 0.6), rgba(17, 17, 17, 0.8)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23181818" width="100" height="100"/><rect fill="%232a2a2a" x="20" y="30" width="60" height="40" rx="5"/><circle fill="%23333" cx="35" cy="65" r="3"/><circle fill="%23333" cx="65" cy="65" r="3"/><line stroke="%23444" x1="30" y1="20" x2="40" y2="35" stroke-width="2"/><line stroke="%23444" x1="70" y1="20" x2="60" y2="35" stroke-width="2"/></svg>');
-  background-size: cover;
-  background-position: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.9)),
+              url('../images/hero-bg.jpg') center/cover no-repeat;
+  background-blend-mode: multiply;
+  filter: brightness(0.95) contrast(1.05) saturate(1.1);
+  image-rendering: optimizeQuality;
 }
 
 .hero-overlay {
@@ -240,12 +253,19 @@ img {
 .hero-title {
   font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   letter-spacing: -1px;
 }
 
 .hero-title span {
   color: var(--color-accent);
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 15px;
 }
 
 .hero-subtitle {
@@ -468,6 +488,69 @@ img {
   gap: 15px;
 }
 
+.service-features {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.feature-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  background: var(--color-bg-card);
+  border-radius: 18px;
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feature-section.reverse {
+  direction: rtl;
+}
+
+.feature-section.reverse .feature-text,
+.feature-section.reverse .feature-image {
+  direction: ltr;
+}
+
+.feature-text h3 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+
+.feature-text p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.feature-image {
+  min-height: 250px;
+  border-radius: 18px;
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .feature-section {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-section.reverse {
+    direction: ltr;
+  }
+}
+
 /* =====================================
    REALISATIONS PAGES
    ===================================== */
@@ -625,6 +708,53 @@ img {
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 5%;
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contact-card {
+  background: var(--color-bg-card);
+  border-radius: 15px;
+  padding: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.contact-card h2,
+.contact-card h3 {
+  margin-bottom: 20px;
+}
+
+.contact-card p {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.contact-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-highlights li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.contact-highlights li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  color: var(--color-accent);
 }
 
 .contact-form-wrapper {
