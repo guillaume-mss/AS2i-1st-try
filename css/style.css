@@ -25,7 +25,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
@@ -34,6 +34,7 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -52,6 +53,34 @@ ul {
 img {
   max-width: 100%;
   height: auto;
+}
+
+.scroll-hud {
+  position: fixed;
+  top: calc(var(--nav-height) + 20px);
+  right: 20px;
+  z-index: 1001;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid rgba(57, 255, 20, 0.18);
+  color: var(--color-text);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+}
+
+.scroll-hud strong {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .scroll-hud {
+    display: none;
+  }
 }
 
 /* =====================================
@@ -228,7 +257,7 @@ img {
   width: 100%;
   height: 100%;
   background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.9)),
-              url('../images/hero-bg.jpg') center/cover no-repeat;
+              url('../images/hero-bg.png') center/cover no-repeat;
   background-blend-mode: multiply;
   filter: brightness(0.95) contrast(1.05) saturate(1.1);
   image-rendering: optimizeQuality;
@@ -847,6 +876,24 @@ img {
   border: none;
 }
 
+.directions-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 15px 24px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.directions-link:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+
 /* =====================================
    FOOTER
    ===================================== */
@@ -896,6 +943,66 @@ img {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.footer-bottom a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--transition);
+}
+
+.footer-bottom a:hover {
+  color: var(--color-accent);
+}
+
+/* =====================================
+   LEGAL NOTICES PAGE
+   ===================================== */
+
+.legal-hero {
+  min-height: 300px;
+}
+
+.legal-content {
+  width: min(100% - 10%, 960px);
+  margin: 0 auto;
+  padding: 30px 0 20px;
+}
+
+.legal-section {
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legal-section h2 {
+  color: var(--color-accent);
+  font-size: 1.45rem;
+  margin-bottom: 18px;
+}
+
+.legal-section p,
+.legal-details dd {
+  color: var(--color-text-muted);
+}
+
+.legal-details {
+  display: grid;
+  gap: 14px;
+}
+
+.legal-details div {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.4fr) 1fr;
+  gap: 24px;
+}
+
+.legal-details dt {
+  font-weight: 600;
+}
+
+.legal-details a {
+  color: var(--color-accent);
 }
 
 /* =====================================
@@ -987,6 +1094,11 @@ img {
 
   .contact-container {
     grid-template-columns: 1fr;
+  }
+
+  .legal-details div {
+    grid-template-columns: 1fr;
+    gap: 2px;
   }
 }
 

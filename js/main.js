@@ -35,18 +35,36 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smooth: true,
+        wheelMultiplier: 1.1
+    });
+
+    const velReadout = document.getElementById('vel-readout');
+    if (velReadout) {
+        lenis.on('scroll', ({ velocity }) => {
+            velReadout.textContent = velocity.toFixed(2);
+        });
+    }
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
     
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
-            if (href !== '#') {
+            if (href !== '#' && href.startsWith('#')) {
                 e.preventDefault();
                 const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                if (target && lenis) {
+                    lenis.scrollTo(target, { offset: -70, duration: 1.2 });
                 }
             }
         });
